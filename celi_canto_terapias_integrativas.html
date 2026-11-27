@@ -652,6 +652,23 @@
   </div>
 
   <!-- =========================================================================
+       BOTÃO FLUTUANTE DO WHATSAPP (LATERAL INFERIOR DIREITA)
+       ========================================================================= -->
+  <a
+    id="floating-whatsapp-btn"
+    href="#"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Falar no WhatsApp com a Celi Canto Clínica"
+    title="Falar no WhatsApp"
+    class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white flex items-center justify-center shadow-[0_10px_28px_-4px_rgba(37,211,102,0.55)] hover:scale-105 active:scale-95 transition-all"
+  >
+    <svg class="w-8 h-8 sm:w-9 sm:h-9 fill-current" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16.004 3.2c-7.058 0-12.8 5.742-12.8 12.8 0 2.256.592 4.458 1.716 6.398L3.1 28.8l6.554-1.72a12.74 12.74 0 0 0 6.35 1.694h.006c7.056 0 12.796-5.742 12.796-12.8 0-3.418-1.332-6.632-3.75-9.05A12.715 12.715 0 0 0 16.004 3.2zm0 23.412h-.004a10.61 10.61 0 0 1-5.408-1.48l-.388-.23-3.89 1.02 1.038-3.792-.252-.4a10.583 10.583 0 0 1-1.622-5.646c0-5.854 4.762-10.616 10.62-10.616 2.834 0 5.498 1.104 7.502 3.11a10.545 10.545 0 0 1 3.108 7.506c0 5.856-4.764 10.628-10.704 10.628zm5.822-7.954c-.32-.16-1.89-.932-2.182-1.038-.294-.106-.508-.16-.722.16-.214.32-.828 1.038-1.014 1.252-.188.214-.374.24-.694.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.494.14-.652.144-.144.32-.374.48-.56.16-.188.214-.32.32-.534.106-.214.054-.4-.026-.56-.08-.16-.722-1.738-.988-2.378-.26-.624-.524-.54-.722-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.122 1.096-1.122 2.672s1.148 3.098 1.308 3.312c.16.214 2.26 3.45 5.474 4.838.764.33 1.36.528 1.826.676.768.244 1.466.21 2.018.128.616-.092 1.89-.772 2.156-1.518.268-.746.268-1.386.188-1.518-.08-.134-.294-.214-.614-.374z"/>
+    </svg>
+  </a>
+
+  <!-- =========================================================================
        LÓGICA INTERATIVA DO CARTÃO DE AGENDAMENTO & CATÁLOGO
        ========================================================================= -->
   <script>
@@ -823,9 +840,11 @@
     // Inicializa o resumo e a mensagem predefinida ao carregar a página
     updateSummary();
 
-    // Link direto no rodapé
+    // Link direto no rodapé e no botão flutuante do WhatsApp
     const footerMsg = encodeURIComponent("Olá, Celi Canto Clínica! Gostaria de informações sobre horários disponíveis.");
-    document.getElementById("footer-wa-direct").href = `https://wa.me/${CLINIC_DATA.whatsappNumber}?text=${footerMsg}`;
+    const directWaUrl = `https://wa.me/${CLINIC_DATA.whatsappNumber}?text=${footerMsg}`;
+    document.getElementById("footer-wa-direct").href = directWaUrl;
+    document.getElementById("floating-whatsapp-btn").href = directWaUrl;
 
     // Seleção dos botões de terapia (Passo 1)
     const therapyButtons = document.querySelectorAll(".therapy-pill");

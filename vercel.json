@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/celi_canto_terapias_integrativas.html"
+    }
+  ]
+}

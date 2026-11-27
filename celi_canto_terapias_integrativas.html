@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Celi Canto Clínica — Terapias e Estética | Flores, Manaus</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tipografia Oficial da Logo + Editorial + Alta Legibilidade (Idosos & Uso de Óculos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=JetBrains+Mono:wght@500;600&family=Lora:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            celiRed: '#C42026',       // Vermelho Carmim oficial da arte
+            celiRedDark: '#8F151A',   // Carmim profundo para contraste
+            celiRedSoft: '#FDF2F2',   // Fundo rosado muito suave
+            celiOlive: '#6E822B',     // Verde Oliva oficial dos ramos e botão AGENDE AGORA
+            celiOliveDark: '#576820', // Verde Oliva escuro (hover)
+            celiOliveSoft: '#F3F6EA', // Verde oliva claro de apoio
+            linen: '#F6F3EC',         // Fundo papel linho quente
+            linenWarm: '#EFECE3',     // Superfície secundária
+            ink: '#1C1917',           // Texto escuro de alto contraste
+            hairline: '#E2DCD0'       // Filetes finos
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            display: ['"Lora"', 'Georgia', 'serif'],
+            sans: ['"Atkinson Hyperlegible"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* =========================================================================
+       ESTRUTURA DE CORES DA MARCA (VARIÁVEIS CSS)
+       Centraliza toda a paleta para facilitar leitura e manutenção.
+       ========================================================================= */
+    :root {
+      /* 1. Cor Primária — Vermelho Carmim (Identidade principal, Hero, Cabeçalho do Card, Seleção ativa) */
+      --celi-red: #C42026;
+      --celi-red-dark: #8F151A;
+      --celi-red-soft: #FDF2F2;
+
+      /* 2. Cor Secundária — Verde Oliva (Botões de ação/conversão, selos, setas do carrossel) */
+      --celi-olive: #6E822B;
+      --celi-olive-dark: #576820;
+      --celi-olive-soft: #F3F6EA;
+
+      /* 3. Superfícies & Fundos — Papel Linho (Fundo geral da página e seções alternadas) */
+      --bg-linen: #F6F3EC;
+      --bg-linen-warm: #EFECE3;
+      --bg-surface: #FFFFFF;
+
+      /* 4. Tipografia & Bordas — Alto contraste para leitura confortável */
+      --text-ink: #1C1917;
+      --border-hairline: #E2DCD0;
+    }
+
+    /* =========================================================================
+       TIPOGRAFIA E BASE DA PÁGINA
+       ========================================================================= */
+    /* Base tipográfica responsiva (16px celular, 17px tablet, 18px PC) */
+    html {
+      font-size: 16px;
+    }
+    @media (min-width: 640px) {
+      html { font-size: 17px; }
+    }
+    @media (min-width: 1024px) {
+      html { font-size: 18px; }
+    }
+
+    body {
+      background-color: var(--bg-linen);
+      color: var(--text-ink);
+      font-family: 'Atkinson Hyperlegible', sans-serif;
+      line-height: 1.65;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================================
+       COMPONENTES & ESTADOS INTERATIVOS
+       ========================================================================= */
+    /* Fundo do Hero com imagem terapêutica em alta resolução (sem sobreposição vermelha) */
+    .hero-modern-bg {
+      background-color: #1C1917;
+      background-image: url('./assets/hero-massage-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Cartão de sessão com sombra suave em tons de tinta e oliva */
+    .session-ticket {
+      box-shadow: 0 28px 60px -15px rgba(28, 25, 23, 0.28), 0 8px 20px -6px rgba(110, 130, 43, 0.16);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Estado ativo dos botões de terapia e turno (Verde Oliva uniforme) */
+    .therapy-btn-active,
+    .shift-btn-active {
+      background-color: var(--celi-olive) !important;
+      color: #FFFFFF !important;
+      border-color: var(--celi-olive) !important;
+      box-shadow: 0 8px 18px -4px rgba(110, 130, 43, 0.42);
+      transform: translateY(-1px);
+    }
+
+    /* Elevação suave nos cards de conteúdo */
+    .modern-card-hover {
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+    }
+    .modern-card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px -12px rgba(28, 25, 23, 0.12), 0 4px 12px -2px rgba(110, 130, 43, 0.10);
+    }
+
+    /* Borda gradiente animada moderna nos cards (CSS mask + keyframes) */
+    @keyframes border-flow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .animated-card-border {
+      position: relative;
+      isolation: isolate;
+    }
+    .animated-card-border::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 2px;
+      border-radius: inherit;
+      background: linear-gradient(
+        120deg,
+        var(--celi-olive),
+        var(--celi-red),
+        #D4A359,
+        var(--celi-olive-dark),
+        var(--celi-red)
+      );
+      background-size: 260% 260%;
+      animation: border-flow 6s ease infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.22;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .animated-card-border:hover::before,
+    .animated-card-border-always::before {
+      opacity: 0.95;
+    }
+
+    /* Faixa verde contínua (Marquee) entre a 1ª e a 2ª seção */
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 36s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Carrossel horizontal com scroll-snap suave e barra oculta */
+    .carousel-track {
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+    .carousel-slide {
+      scroll-snap-align: start;
+    }
+
+    /* Glassmorfismo suave no cabeçalho fixo */
+    .header-glass {
+      background: rgba(255, 255, 255, 0.72);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 8px 30px -10px rgba(28, 25, 23, 0.12);
+    }
+
+    /* Glassmorfismo estético no cartão de pré-agendamento (Verde Oliva suave) */
+    .booking-card-glass {
+      background: rgba(243, 246, 234, 0.84);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(110, 130, 43, 0.35);
+    }
+
+    /* Alvos de toque amplos (>= 52px) */
+    button, input, a.touch-btn {
+      min-height: 52px;
+    }
+  </style>
+</head>
+<body class="linen-texture selection:bg-celiRed selection:text-white pb-24 md:pb-0">
+
+  <!-- =========================================================================
+       1. CABEÇALHO BRANCO COM EMBLEMA OFICIAL & 3 BOTÕES VERDES PADRONIZADOS
+       ========================================================================= -->
+  <header class="sticky top-0 z-40 header-glass">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      
+      <!-- Logo Circular Oficial da Clínica no Topo Esquerdo -->
+      <a href="#" class="flex items-center gap-3.5 group">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border-2 border-celiOlive flex items-center justify-center shadow-sm shrink-0 relative overflow-hidden transition-transform duration-200 group-hover:scale-105">
+          <svg class="w-12 h-12 sm:w-14 sm:h-14" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M22 62 C11 50, 11 28, 24 16" stroke="#6E822B" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            <path d="M58 62 C69 50, 69 28, 56 16" stroke="#6E822B" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            <ellipse cx="14" cy="48" rx="4.5" ry="2.2" transform="rotate(-35 14 48)" fill="#6E822B"/>
+            <ellipse cx="12" cy="37" rx="4.5" ry="2.2" transform="rotate(-15 12 37)" fill="#6E822B"/>
+            <ellipse cx="15" cy="26" rx="4.5" ry="2.2" transform="rotate(15 15 26)" fill="#6E822B"/>
+            <ellipse cx="66" cy="48" rx="4.5" ry="2.2" transform="rotate(35 66 48)" fill="#6E822B"/>
+            <ellipse cx="68" cy="37" rx="4.5" ry="2.2" transform="rotate(15 68 37)" fill="#6E822B"/>
+            <ellipse cx="65" cy="26" rx="4.5" ry="2.2" transform="rotate(-15 65 26)" fill="#6E822B"/>
+            <text x="40" y="36" text-anchor="middle" fill="#C42026" font-family="'Great Vibes', cursive" font-size="18" font-weight="700">Celi</text>
+            <text x="40" y="51" text-anchor="middle" fill="#C42026" font-family="'Great Vibes', cursive" font-size="18" font-weight="700">Canto</text>
+            <text x="40" y="62" text-anchor="middle" fill="#6E822B" font-family="'Atkinson Hyperlegible', sans-serif" font-size="7.5" font-weight="700" letter-spacing="0.8">CLÍNICA</text>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-bold text-xl sm:text-2xl text-celiRed block leading-none">
+            Celi Canto
+          </span>
+          <span class="font-sans text-xs sm:text-sm font-bold uppercase tracking-wider text-celiOliveDark block mt-1">
+            Clínica • Terapias e Estética
+          </span>
+        </div>
+      </a>
+
+      <!-- Os 3 Botões Verdes Padronizados (@, Agende Agora e Localização) -->
+      <nav aria-label="Ações rápidas" class="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5 w-full lg:w-auto">
+        <a
+          href="https://www.instagram.com/terapiacelicanto/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="touch-btn rounded-full bg-celiOlive hover:bg-celiOliveDark text-white font-sans font-bold uppercase tracking-wide sm:tracking-wider text-[11px] sm:text-xs px-3 sm:px-5 py-2.5 flex items-center justify-center text-center shadow-sm hover:shadow transition-all whitespace-nowrap"
+        >
+          @terapiacelicanto
+        </a>
+        <a
+          href="#agendar"
+          class="col-span-2 sm:col-span-1 order-first sm:order-none touch-btn rounded-full bg-celiOlive hover:bg-celiOliveDark text-white font-sans font-bold uppercase tracking-wider text-xs px-4 sm:px-5 py-2.5 flex items-center justify-center text-center shadow-sm hover:shadow transition-all whitespace-nowrap"
+        >
+          Agende Agora
+        </a>
+        <a
+          href="https://maps.app.goo.gl/Yqjafsq4e9eVUAYF9"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="touch-btn rounded-full bg-celiOlive hover:bg-celiOliveDark text-white font-sans font-bold uppercase tracking-wide sm:tracking-wider text-[11px] sm:text-xs px-3 sm:px-5 py-2.5 flex items-center justify-center text-center shadow-sm hover:shadow transition-all whitespace-nowrap"
+        >
+          Localização
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. HERO EDITORIAL & CARTÃO DE PRÉ-AGENDAMENTO (100% EM VERDE OLIVA)
+       ========================================================================= -->
+  <section class="hero-modern-bg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      
+      <!-- Coluna Esquerda: Chamada Principal Direta no Background -->
+      <div class="lg:col-span-6 text-white">
+        <div class="inline-flex items-center gap-2 font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] bg-white/15 backdrop-blur-sm border border-white/25 text-white px-3.5 sm:px-4 py-1.5 rounded-full mb-5 sm:mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-300 shrink-0"></span>
+          <span>FLORES • MANAUS • 4.9 ★ NO GOOGLE</span>
+        </div>
+
+        <h1 class="font-display font-bold text-[28px] sm:text-4xl lg:text-[46px] leading-[1.15] tracking-tight text-white mb-4 sm:mb-5">
+          Faça <span class="underline decoration-celiOlive decoration-4 underline-offset-8">acupuntura</span> e terapias integrativas com hora marcada.
+        </h1>
+
+        <p class="text-base sm:text-xl text-white/95 leading-relaxed mb-6 sm:mb-8">
+          Alivia dores físicas e ajuda diretamente no combate à depressão, estresse, ansiedade e irritabilidade em suítes reservadas e climatizadas.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3 sm:gap-3.5">
+          <a href="#agendar" class="w-full sm:w-auto touch-btn rounded-2xl bg-celiOlive hover:bg-celiOliveDark text-white font-sans font-bold uppercase tracking-wider text-sm sm:text-base px-7 py-4 flex items-center justify-center text-center shadow-lg shadow-black/15 transition-all">
+            Agende Agora
+          </a>
+          <a href="#terapias" class="w-full sm:w-auto touch-btn rounded-2xl bg-celiOlive hover:bg-celiOliveDark text-white font-sans font-bold uppercase tracking-wider text-sm sm:text-base px-7 py-4 flex items-center justify-center text-center shadow-lg shadow-black/15 transition-all">
+            Ver Terapias ↓
+          </a>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: Cartão de Preenchimento Fácil com Glassmorfismo Verde Oliva -->
+      <div id="agendar" class="lg:col-span-6 booking-card-glass rounded-[28px] sm:rounded-[38px] overflow-hidden session-ticket p-2.5 sm:p-4">
+        
+        <!-- Cabeçalho do Card em Verde Oliva -->
+        <div class="rounded-[28px] bg-gradient-to-r from-celiOlive to-celiOliveDark backdrop-blur-md text-white px-6 py-4 flex items-center justify-between gap-3 shadow-md">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-white/85 block">
+              PRÉ-AGENDAMENTO RÁPIDO
+            </span>
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-white mt-0.5">
+              Escolha sua sessão
+            </h2>
+          </div>
+          <span class="font-mono text-xs font-bold bg-white/95 text-celiOliveDark px-3.5 py-1.5 rounded-full shadow-sm shrink-0">
+            1 MINUTO
+          </span>
+        </div>
+
+        <div class="px-3 sm:px-4 pt-5 pb-3 space-y-5">
+          
+          <!-- Passo 1: Terapias em 1 Toque -->
+          <div>
+            <label class="block font-sans font-bold text-base text-celiOliveDark mb-2.5">
+              1. Qual terapia você deseja agendar?
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button type="button" data-therapy="Acupuntura" class="therapy-pill therapy-btn-active rounded-2xl border border-celiOlive/30 bg-white/75 text-celiOliveDark font-sans font-bold text-base px-4 py-3 text-left shadow-sm transition cursor-pointer">
+                ✓ Acupuntura
+              </button>
+              <button type="button" data-therapy="Massagem Relaxante" class="therapy-pill rounded-2xl border border-celiOlive/30 bg-white/75 hover:bg-white hover:border-celiOlive text-celiOliveDark font-sans font-bold text-base px-4 py-3 text-left shadow-sm transition cursor-pointer">
+                Massagem Relaxante
+              </button>
+              <button type="button" data-therapy="Drenagem Linfática" class="therapy-pill rounded-2xl border border-celiOlive/30 bg-white/75 hover:bg-white hover:border-celiOlive text-celiOliveDark font-sans font-bold text-base px-4 py-3 text-left shadow-sm transition cursor-pointer">
+                Drenagem Linfática
+              </button>
+              <button type="button" data-therapy="Liberação Miofascial" class="therapy-pill rounded-2xl border border-celiOlive/30 bg-white/75 hover:bg-white hover:border-celiOlive text-celiOliveDark font-sans font-bold text-base px-4 py-3 text-left shadow-sm transition cursor-pointer">
+                Liberação Miofascial
+              </button>
+              <button type="button" data-therapy="Auriculoterapia" class="therapy-pill rounded-2xl border border-celiOlive/30 bg-white/75 hover:bg-white hover:border-celiOlive text-celiOliveDark font-sans font-bold text-base px-4 py-3 text-left shadow-sm transition cursor-pointer">
+                Auriculoterapia
+              </button>
+              <button type="button" data-therapy="Outras Terapias" class="therapy-pill rounded-2xl border border-celiOlive/30 bg-white/75 hover:bg-white hover:border-celiOlive text-celiOliveDark font-sans font-bold text-base px-4 py-3 text-left shadow-sm transition cursor-pointer">
+                Outras Terapias
+              </button>
+            </div>
+          </div>
+
+          <!-- Passo 2: Turno -->
+          <div>
+            <label class="block font-sans font-bold text-base text-celiOliveDark mb-2.5">
+              2. Qual o melhor turno para você?
+            </label>
+            <div class="grid grid-cols-2 gap-2 sm:gap-2.5">
+              <button type="button" data-shift="Período da Manhã (09h às 12h)" class="shift-pill shift-btn-active rounded-2xl border border-celiOlive/30 bg-white/75 text-celiOliveDark font-sans font-bold text-sm sm:text-base px-2.5 sm:px-4 py-3 text-center shadow-sm transition cursor-pointer">
+                Manhã (09h–12h)
+              </button>
+              <button type="button" data-shift="Período da Tarde (13h às 19h)" class="shift-pill rounded-2xl border border-celiOlive/30 bg-white/75 hover:bg-white hover:border-celiOlive text-celiOliveDark font-sans font-bold text-sm sm:text-base px-2.5 sm:px-4 py-3 text-center shadow-sm transition cursor-pointer">
+                Tarde (13h–19h)
+              </button>
+            </div>
+          </div>
+
+          <!-- Passo 3: Nome (Opcional) -->
+          <div>
+            <label for="patient-name" class="block font-sans font-bold text-base text-celiOliveDark mb-2">
+              3. Seu nome <span class="font-normal text-celiOliveDark/75">(opcional)</span>
+            </label>
+            <input
+              id="patient-name"
+              type="text"
+              placeholder="Digite seu nome..."
+              class="w-full rounded-2xl border border-celiOlive/30 bg-white/80 focus:bg-white focus:border-celiOlive text-celiOliveDark placeholder:text-celiOliveDark/50 text-base px-4 py-3 shadow-sm focus:outline-none transition"
+            />
+          </div>
+
+          <!-- Resumo ao Vivo -->
+          <div class="rounded-3xl bg-white/80 backdrop-blur-sm border border-celiOlive/30 p-4">
+            <span class="font-mono text-xs font-bold uppercase text-celiOliveDark block mb-1">
+              RESUMO DA SUA SOLICITAÇÃO:
+            </span>
+            <p id="booking-summary" class="font-sans font-bold text-base text-celiOliveDark">
+              Acupuntura • Período da Manhã (09h às 12h)
+            </p>
+            <p id="booking-message-preview" class="font-sans text-sm text-celiOliveDark/85 mt-2 pt-2 border-t border-celiOlive/20 leading-snug">
+              <!-- Mensagem predefinida do serviço preenchida via JavaScript -->
+            </p>
+          </div>
+
+          <!-- Botão Principal WhatsApp -->
+          <button
+            id="btn-whatsapp-booking"
+            type="button"
+            class="w-full rounded-full bg-celiOlive hover:bg-celiOliveDark text-white font-sans font-bold uppercase tracking-wider text-base sm:text-lg py-4 px-6 shadow-lg shadow-celiOlive/30 hover:shadow-xl flex items-center justify-center gap-2.5 transition-all cursor-pointer"
+          >
+            <span>Confirmar no WhatsApp</span>
+            <span aria-hidden="true">→</span>
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       FAIXA VERDE ANIMADA (CARROSSEL CONTÍNUO DE SERVIÇOS NA DIVISÃO)
+       ========================================================================= -->
+  <div class="marquee-wrapper bg-celiOlive py-3.5 overflow-hidden" aria-label="Serviços da clínica em destaque">
+    <div id="services-marquee-track" class="marquee-track items-center gap-3 px-3">
+      <!-- Renderizado via JavaScript -->
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       3. CARROSSEL DE TERAPIAS E ESTÉTICA (DESLIZE OU USE AS SETAS VERDES)
+       ========================================================================= -->
+  <section id="terapias" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b border-hairline">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+      <div class="max-w-2xl">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-celiOliveDark font-bold block mb-2">
+          TERAPIAS E ESTÉTICA
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink leading-tight">
+          Cuidados integrativos para corpo, mente e bem-estar
+        </h2>
+        <p class="text-lg text-stone-700 mt-2">
+          Deslize para o lado ou use as setas verdes para conhecer cada terapia e agendar em 1 toque.
+        </p>
+      </div>
+
+      <!-- Controles de Navegação Grandes e Acessíveis -->
+      <div class="flex items-center gap-3 shrink-0">
+        <button
+          id="carousel-prev"
+          type="button"
+          aria-label="Terapia anterior"
+          class="w-14 h-14 rounded-2xl bg-celiOlive hover:bg-celiOliveDark text-white flex items-center justify-center shadow-sm transition cursor-pointer disabled:opacity-40"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <button
+          id="carousel-next"
+          type="button"
+          aria-label="Próxima terapia"
+          class="w-14 h-14 rounded-2xl bg-celiOlive hover:bg-celiOliveDark text-white flex items-center justify-center shadow-sm transition cursor-pointer disabled:opacity-40"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Trilho Horizontal do Carrossel -->
+    <div
+      id="therapies-carousel"
+      role="region"
+      aria-label="Carrossel de terapias da clínica"
+      class="carousel-track flex gap-5 overflow-x-auto pb-4"
+    >
+      <!-- Cards renderizados via JavaScript -->
+    </div>
+
+    <!-- Indicadores de Posição (Dots) -->
+    <div id="carousel-dots" class="flex flex-wrap items-center justify-center gap-2.5 mt-5" aria-label="Navegação por páginas do carrossel">
+      <!-- Pontos renderizados via JavaScript -->
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       4. INFRAESTRUTURA E AMBIENTE ZEN
+       ========================================================================= -->
+  <section class="bg-linenWarm border-b border-hairline py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-celiOliveDark font-bold block mb-2">
+          EXPERIÊNCIA CELI CANTO CLÍNICA
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink leading-tight">
+          Ambiente acolhedor, higienizado e reservado no Parque das Laranjeiras
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-[24px] border border-hairline p-6 modern-card-hover animated-card-border">
+          <span class="inline-block font-mono text-xs font-bold text-celiOliveDark bg-celiOliveSoft px-3 py-1 rounded-full mb-3">01 / PRIVACIDADE</span>
+          <h3 class="font-display text-xl font-bold text-ink mb-2">Suítes com banho</h3>
+          <p class="text-base text-stone-700">
+            Salas individuais climatizadas e silenciosas com ducha disponível antes da sua sessão.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-[24px] border border-hairline p-6 modern-card-hover animated-card-border">
+          <span class="inline-block font-mono text-xs font-bold text-celiOliveDark bg-celiOliveSoft px-3 py-1 rounded-full mb-3">02 / SAÚDE MENTAL</span>
+          <h3 class="font-display text-xl font-bold text-ink mb-2">Alívio do estresse</h3>
+          <p class="text-base text-stone-700">
+            Terapias direcionadas para redução de ansiedade, irritabilidade, insônia e tensões acumuladas.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-[24px] border border-hairline p-6 modern-card-hover animated-card-border">
+          <span class="inline-block font-mono text-xs font-bold text-celiOliveDark bg-celiOliveSoft px-3 py-1 rounded-full mb-3">03 / CUIDADO ESPECIAL</span>
+          <h3 class="font-display text-xl font-bold text-ink mb-2">Gestantes e atletas</h3>
+          <p class="text-base text-stone-700">
+            Drenagem linfática no pré-parto e liberação miofascial para recuperação muscular segura.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-[24px] border border-hairline p-6 modern-card-hover animated-card-border">
+          <span class="inline-block font-mono text-xs font-bold text-celiOliveDark bg-celiOliveSoft px-3 py-1 rounded-full mb-3">04 / FACILIDADE</span>
+          <h3 class="font-display text-xl font-bold text-ink mb-2">Estacionamento grátis</h3>
+          <p class="text-base text-stone-700">
+            Localização tranquila em Flores com estacionamento gratuito e acesso acessível para todos.
+          </p>
+        </div>
+      </div>
+
+      <!-- =========================================================================
+           ESTRUTURA PRONTA PARA RECEBER AS FOTOS REAIS DA CLÍNICA
+           ========================================================================= -->
+      <div class="mt-12 pt-10 border-t border-hairline">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-celiOliveDark font-bold block mb-1.5">
+              GALERIA DA CLÍNICA
+            </span>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink">
+              Conheça nossas suítes e atendimentos
+            </h3>
+          </div>
+          <span class="font-mono text-xs font-bold text-stone-600 bg-white border border-hairline px-3.5 py-1.5 rounded-full">
+            R. BARÃO DE ANAJATUBA, Nº 20
+          </span>
+        </div>
+
+        <div id="clinic-photos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Renderizado via JavaScript a partir de CLINIC_DATA.photos -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       5. AVALIAÇÕES E COMENTÁRIOS REAIS DO GOOGLE MAPS (4.9 ★)
+       ========================================================================= -->
+  <section id="avaliacoes" class="max-w-6xl mx-auto px-4 sm:px-6 pt-14">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+      <div>
+        <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider bg-celiOliveSoft text-celiOliveDark px-3.5 py-1.5 rounded-full mb-3">
+          <span>★★★★★ 4,9 NO GOOGLE MAPS</span>
+          <span>•</span>
+          <span>92 AVALIAÇÕES</span>
+        </div>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink leading-tight">
+          O que nossos pacientes dizem no Google
+        </h2>
+        <p class="text-lg text-stone-700 mt-1.5">
+          Comentários reais publicados diretamente no perfil oficial da Celi Canto Clínica.
+        </p>
+      </div>
+
+      <a
+        href="https://maps.app.goo.gl/Yqjafsq4e9eVUAYF9"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="touch-btn shrink-0 rounded-2xl bg-celiOlive hover:bg-celiOliveDark text-white font-sans font-bold uppercase tracking-wider text-xs sm:text-sm px-6 py-3.5 flex items-center justify-center shadow-sm transition"
+      >
+        Ver todas no Google Maps ↗
+      </a>
+    </div>
+
+    <div id="google-reviews-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <!-- Renderizado via JavaScript com os comentários reais do Google -->
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       6. RODAPÉ COM ENDEREÇO EXATO DA ARTE, HORÁRIOS E GOOGLE MAPS
+       ========================================================================= -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <div class="bg-white rounded-[28px] border border-hairline p-6 sm:p-9 shadow-[0_16px_40px_-14px_rgba(28,25,23,0.08)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      
+      <!-- Endereço Oficial Extraído da Imagem -->
+      <div class="lg:col-span-5 space-y-2">
+        <span class="font-mono text-xs uppercase tracking-widest text-celiOliveDark font-bold block">
+          ENDEREÇO DA CLÍNICA
+        </span>
+        <h3 class="font-display font-bold text-2xl text-ink">
+          Celi Canto Clínica — Terapias e Estética
+        </h3>
+        <p class="text-lg text-stone-800 font-bold">
+          R. Barão de Anajatuba, nº 20 — Flores, Manaus - AM
+        </p>
+        <p class="text-base text-stone-600">
+          Parque das Laranjeiras • CEP 69058-110
+        </p>
+      </div>
+
+      <!-- Horários -->
+      <div class="lg:col-span-4 space-y-2">
+        <span class="font-mono text-xs uppercase tracking-widest text-celiOliveDark font-bold block">
+          HORÁRIO DE ATENDIMENTO
+        </span>
+        <ul class="font-sans text-base sm:text-lg text-ink space-y-1">
+          <li><strong>Segunda a Sexta:</strong> 09h00 às 19h00</li>
+          <li><strong>Sábado:</strong> 09h00 às 18h00</li>
+          <li class="text-stone-500"><strong>Domingo:</strong> Fechado</li>
+        </ul>
+      </div>
+
+      <!-- Botões Diretos -->
+      <div class="lg:col-span-3 flex flex-col gap-3">
+        <a id="footer-wa-direct" href="#" target="_blank" rel="noopener noreferrer" class="touch-btn bg-celiOlive hover:bg-celiOliveDark text-white font-sans font-bold text-base px-5 py-3.5 rounded-xl text-center flex items-center justify-center shadow-sm transition">
+          WhatsApp (092) 99115-8886
+        </a>
+        <a href="https://maps.app.goo.gl/Yqjafsq4e9eVUAYF9" target="_blank" rel="noopener noreferrer" class="touch-btn border-2 border-celiOlive text-celiOliveDark hover:bg-celiOliveSoft font-sans font-bold text-base px-5 py-3.5 rounded-xl text-center flex items-center justify-center transition">
+          Abrir no Google Maps ↗
+        </a>
+      </div>
+
+    </div>
+
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-xs text-stone-600">
+      <span>CELI CANTO CLÍNICA • TERAPIAS E ESTÉTICA • @TERAPIACELICANTO</span>
+      <span>R. BARÃO DE ANAJATUBA, Nº 20 - FLORES, MANAUS</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       BARRA FIXA NO CELULAR PARA AGENDAMENTO RÁPIDO
+       ========================================================================= -->
+  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-hairline px-4 py-3 shadow-lg">
+    <a href="#agendar" class="touch-btn w-full rounded-xl bg-celiOlive text-white font-sans font-bold uppercase tracking-wide text-base py-3 px-4 flex items-center justify-center gap-2 shadow-md">
+      <span>Agende Agora no WhatsApp</span>
+      <span aria-hidden="true">↑</span>
+    </a>
+  </div>
+
+  <!-- =========================================================================
+       LÓGICA INTERATIVA DO CARTÃO DE AGENDAMENTO & CATÁLOGO
+       ========================================================================= -->
+  <script>
+    const CLINIC_DATA = {
+      name: "Celi Canto Clínica - Terapias e Estética",
+      whatsappNumber: "5592991158886",
+      therapies: [
+        {
+          num: "01",
+          name: "Acupuntura",
+          tag: "Destaque",
+          benefit: "Alívio de dores & equilíbrio emocional",
+          desc: "Alivia dores físicas e ajuda diretamente no combate à depressão, estresse, ansiedade e irritabilidade.",
+          whatsappMessage: "Olá, *Celi Canto Clínica*! Gostaria de agendar uma sessão de *Acupuntura* para alívio de dores e equilíbrio emocional."
+        },
+        {
+          num: "02",
+          name: "Massagem Relaxante",
+          tag: "Terapêutica",
+          benefit: "Corpo leve & descanso profundo",
+          desc: "Manobras manuais envolventes para dissolver tensões musculares, fadiga e devolver o bem-estar ao corpo.",
+          whatsappMessage: "Olá, *Celi Canto Clínica*! Gostaria de agendar uma sessão de *Massagem Relaxante* para aliviar tensões musculares e descansar."
+        },
+        {
+          num: "03",
+          name: "Drenagem Linfática",
+          tag: "Gestantes & Pós-op",
+          benefit: "Redução de inchaço & circulação",
+          desc: "Técnica suave e precisa para redução de inchaços, retenção de líquidos e acompanhamento no pré-parto.",
+          whatsappMessage: "Olá, *Celi Canto Clínica*! Gostaria de agendar uma sessão de *Drenagem Linfática* para redução de inchaço e melhora da circulação."
+        },
+        {
+          num: "04",
+          name: "Liberação Miofascial",
+          tag: "Dores & Treino",
+          benefit: "Mobilidade & alívio muscular",
+          desc: "Desbloqueio profundo da musculatura para aliviar dores lombares, cervicais e acelerar a recuperação física.",
+          whatsappMessage: "Olá, *Celi Canto Clínica*! Gostaria de agendar uma sessão de *Liberação Miofascial* para alívio de dores e recuperação muscular."
+        },
+        {
+          num: "05",
+          name: "Auriculoterapia",
+          tag: "Equilíbrio",
+          benefit: "Ansiedade, sono & bem-estar",
+          desc: "Estimulação de pontos auriculares para controle de ansiedade, qualidade do sono e equilíbrio emocional.",
+          whatsappMessage: "Olá, *Celi Canto Clínica*! Gostaria de agendar uma sessão de *Auriculoterapia* para controle de ansiedade, estresse e melhora do sono."
+        },
+        {
+          num: "06",
+          name: "Ventosaterapia",
+          tag: "Circulação",
+          benefit: "Alívio imediato nas costas",
+          desc: "Ativação da circulação sanguínea e alívio imediato de contraturas nas costas, ombros e pescoço.",
+          whatsappMessage: "Olá, *Celi Canto Clínica*! Gostaria de agendar uma sessão de *Ventosaterapia* para ativar a circulação e aliviar contraturas."
+        },
+        {
+          num: "07",
+          name: "Reflexologia Podal",
+          tag: "Integrativa",
+          benefit: "Estímulo reflexo & relaxamento",
+          desc: "Pressão terapêutica em pontos específicos dos pés para aliviar tensões sistêmicas e restaurar a energia.",
+          whatsappMessage: "Olá, *Celi Canto Clínica*! Gostaria de agendar uma sessão de *Reflexologia Podal* para relaxamento e estímulo de pontos reflexos."
+        },
+        {
+          num: "08",
+          name: "Reiki e Aromaterapia",
+          tag: "Harmonia",
+          benefit: "Calma mental & óleos essenciais",
+          desc: "Combinação acolhedora de imposição de mãos e óleos essenciais naturais para serenidade e leveza.",
+          whatsappMessage: "Olá, *Celi Canto Clínica*! Gostaria de agendar uma sessão de *Reiki e Aromaterapia* para calma mental e harmonia."
+        },
+        {
+          num: "09",
+          name: "Massagem Ayurvédica",
+          tag: "Revitalização",
+          benefit: "Alongamento & fluidez corporal",
+          desc: "Técnica milenar que integra deslizamentos profundos e alongamentos suaves para destravar as articulações.",
+          whatsappMessage: "Olá, *Celi Canto Clínica*! Gostaria de agendar uma sessão de *Massagem Ayurvédica* para alongamento e revitalização corporal."
+        }
+      ],
+      extraServiceMessages: {
+        "Outras Terapias": "Olá, *Celi Canto Clínica*! Gostaria de conhecer as outras terapias integrativas disponíveis e agendar uma sessão."
+      },
+      // Estrutura pronta para trocar as URLs pelas fotos reais da clínica
+      photos: [
+        {
+          src: "https://placehold.co/800x600/EFECE3/576820?text=FOTO+01%0ASu%C3%ADtes+Climatizadas",
+          alt: "Suítes climatizadas com banho na Celi Canto Clínica",
+          tag: "AMBIENTE 01",
+          caption: "Suítes individuais climatizadas com opção de banho antes da sessão."
+        },
+        {
+          src: "https://placehold.co/800x600/EFECE3/576820?text=FOTO+02%0AAcupuntura+%26+Auriculoterapia",
+          alt: "Atendimento de Acupuntura e Auriculoterapia",
+          tag: "ATENDIMENTO 02",
+          caption: "Sessões personalizadas de acupuntura e auriculoterapia com hora marcada."
+        },
+        {
+          src: "https://placehold.co/800x600/EFECE3/576820?text=FOTO+03%0AMassoterapia+%26+Drenagem",
+          alt: "Sala de massoterapia e drenagem linfática",
+          tag: "TERAPIAS 03",
+          caption: "Drenagem linfática, massagem relaxante e liberação miofascial."
+        },
+        {
+          src: "https://placehold.co/800x600/EFECE3/576820?text=FOTO+04%0AEspa%C3%A7o+Zen+em+Flores",
+          alt: "Recepção e espaço zen em Flores, Manaus",
+          tag: "ESPAÇO ZEN 04",
+          caption: "Ambiente tranquilo, higienizado e acolhedor no Parque das Laranjeiras."
+        }
+      ],
+      // Avaliações reais extraídas do perfil oficial no Google Maps
+      googleReviews: [
+        {
+          author: "Alice Coutinho",
+          therapy: "Massagem & Drenagem Linfática (Gestante)",
+          rating: 5,
+          text: "A massagem e a drenagem linfática que eu fiz a partir do 6º mês da minha gravidez nesse maravilhoso espaço me ajudou muito no parto normal. Super indico esse espaço. Como diz dona Celi, muita luz a todos."
+        },
+        {
+          author: "Doralice Brito",
+          therapy: "Liberação Miofascial",
+          rating: 5,
+          text: "A Liberação Miofascial que eu faço nesse maravilhoso local há anos após meus treinos me ajuda muito no meu desempenho. Super indico: local tranquilo, seguro, bem localizado e profissionais com excelente qualificação e tratamento nota 10 em tudo!"
+        },
+        {
+          author: "Wanderley Oliveira",
+          therapy: "Auriculoterapia",
+          rating: 5,
+          text: "Faço Auriculoterapia nesse lindo lugar há 1 ano para ansiedade, estresse, irritabilidade e pós-Covid. Minha experiência foi e é maravilhosa, local ZEN com excelentes profissionais, salas suítes super confortáveis e até tomo um banho antes da minha sessão nesse calor de Manaus. Nota 10 Celi Canto!"
+        },
+        {
+          author: "Karol Oliveira",
+          therapy: "Massagens Terapêuticas",
+          rating: 5,
+          text: "Lugar maravilhoso, bem higienizado, ótimo atendimento, suítes aconchegantes, ótimas profissionais e massagens de excelente qualidade. Super recomendo."
+        }
+      ]
+    };
+
+    // Estado inicial do cartão de agendamento
+    let selectedTherapy = "Acupuntura";
+    let selectedShift = "Período da Manhã (09h às 12h)";
+
+    const summaryEl = document.getElementById("booking-summary");
+    const messagePreviewEl = document.getElementById("booking-message-preview");
+    const patientNameInput = document.getElementById("patient-name");
+
+    function getServiceMessage(therapyName) {
+      const matched = CLINIC_DATA.therapies.find(
+        (item) => item.name.toLowerCase() === therapyName.toLowerCase()
+      );
+      if (matched && matched.whatsappMessage) {
+        return matched.whatsappMessage;
+      }
+      if (CLINIC_DATA.extraServiceMessages[therapyName]) {
+        return CLINIC_DATA.extraServiceMessages[therapyName];
+      }
+      return `Olá, *Celi Canto Clínica*! Vim pelo site e gostaria de agendar uma sessão de *${therapyName}*.`;
+    }
+
+    function updateSummary() {
+      const name = patientNameInput.value.trim();
+      summaryEl.textContent = name
+        ? `${selectedTherapy} • ${selectedShift} • Paciente: ${name}`
+        : `${selectedTherapy} • ${selectedShift}`;
+      messagePreviewEl.textContent = getServiceMessage(selectedTherapy).replace(/\*/g, "");
+    }
+
+    // Inicializa o resumo e a mensagem predefinida ao carregar a página
+    updateSummary();
+
+    // Link direto no rodapé
+    const footerMsg = encodeURIComponent("Olá, Celi Canto Clínica! Gostaria de informações sobre horários disponíveis.");
+    document.getElementById("footer-wa-direct").href = `https://wa.me/${CLINIC_DATA.whatsappNumber}?text=${footerMsg}`;
+
+    // Seleção dos botões de terapia (Passo 1)
+    const therapyButtons = document.querySelectorAll(".therapy-pill");
+    function setActiveTherapy(therapyName) {
+      selectedTherapy = therapyName;
+      therapyButtons.forEach((btn) => {
+        const isMatch = btn.getAttribute("data-therapy") === therapyName;
+        if (isMatch) {
+          btn.classList.add("therapy-btn-active");
+          btn.textContent = `✓ ${btn.getAttribute("data-therapy")}`;
+        } else {
+          btn.classList.remove("therapy-btn-active");
+          btn.textContent = btn.getAttribute("data-therapy");
+        }
+      });
+      updateSummary();
+    }
+
+    therapyButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setActiveTherapy(btn.getAttribute("data-therapy"));
+      });
+    });
+
+    // Seleção dos botões de turno (Passo 2)
+    const shiftButtons = document.querySelectorAll(".shift-pill");
+    shiftButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        shiftButtons.forEach((b) => b.classList.remove("shift-btn-active"));
+        btn.classList.add("shift-btn-active");
+        selectedShift = btn.getAttribute("data-shift");
+        updateSummary();
+      });
+    });
+
+    patientNameInput.addEventListener("input", updateSummary);
+
+    // Helper compartilhado para selecionar um serviço (do carrossel ou da faixa verde) e rolar até o agendamento
+    function selectTherapyAndScroll(therapyName) {
+      const matchingBtn = Array.from(therapyButtons).find(
+        (b) => b.getAttribute("data-therapy").toLowerCase() === therapyName.toLowerCase()
+      );
+      if (matchingBtn) {
+        setActiveTherapy(matchingBtn.getAttribute("data-therapy"));
+      } else {
+        therapyButtons.forEach((b) => {
+          b.classList.remove("therapy-btn-active");
+          b.textContent = b.getAttribute("data-therapy");
+        });
+        selectedTherapy = therapyName;
+        updateSummary();
+      }
+      document.getElementById("agendar").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Renderizar Faixa Verde Animada (Marquee contínuo de serviços na divisão)
+    const marqueeTrack = document.getElementById("services-marquee-track");
+    const marqueeItems = [...CLINIC_DATA.therapies, ...CLINIC_DATA.therapies];
+    marqueeItems.forEach((item) => {
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "shrink-0 rounded-full bg-white/15 hover:bg-white text-white hover:text-celiOliveDark px-4 py-1.5 font-sans font-bold text-sm flex items-center gap-2 transition-all cursor-pointer";
+      pill.style.minHeight = "38px";
+      pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-200"></span><span>${item.name}</span>`;
+      pill.addEventListener("click", () => selectTherapyAndScroll(item.name));
+      marqueeTrack.appendChild(pill);
+    });
+
+    // Renderizar Carrossel Horizontal de Serviços
+    const carouselContainer = document.getElementById("therapies-carousel");
+    const dotsContainer = document.getElementById("carousel-dots");
+    const prevBtn = document.getElementById("carousel-prev");
+    const nextBtn = document.getElementById("carousel-next");
+
+    CLINIC_DATA.therapies.forEach((item, index) => {
+      const card = document.createElement("article");
+      card.className = "carousel-slide shrink-0 w-[86%] sm:w-[47%] lg:w-[31.8%] bg-white rounded-[26px] p-6 shadow-sm flex flex-col justify-between modern-card-hover";
+      card.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="font-mono text-sm font-bold text-celiOliveDark bg-celiOliveSoft px-3 py-1 rounded-full">
+              ${item.num} • ${item.tag}
+            </span>
+          </div>
+
+          <h3 class="font-display font-bold text-2xl text-ink leading-snug">
+            ${item.name}
+          </h3>
+
+          <p class="font-sans font-bold text-sm text-celiOliveDark mt-1.5">
+            ${item.benefit}
+          </p>
+
+          <p class="text-base text-stone-700 mt-3 leading-relaxed">
+            ${item.desc}
+          </p>
+        </div>
+
+        <div class="pt-5 mt-5 border-t border-hairline">
+          <button
+            type="button"
+            class="select-carousel-therapy w-full rounded-xl bg-celiOlive hover:bg-celiOliveDark text-white font-sans font-bold text-base py-3.5 px-4 flex items-center justify-center gap-2 shadow-sm transition cursor-pointer"
+          >
+            <span>Agendar esta terapia</span>
+            <span aria-hidden="true">↑</span>
+          </button>
+        </div>
+      `;
+
+      // Ação ao tocar em "Agendar esta terapia" dentro do card
+      card.querySelector(".select-carousel-therapy").addEventListener("click", () => {
+        selectTherapyAndScroll(item.name);
+      });
+
+      carouselContainer.appendChild(card);
+
+      // Ponto indicador correspondente ao card
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.setAttribute("aria-label", `Ir para ${item.name}`);
+      dot.className = `carousel-dot h-3.5 rounded-full transition-all cursor-pointer ${index === 0 ? "w-8 bg-celiOlive" : "w-3.5 bg-stone-300 hover:bg-celiOlive/60"}`;
+      dot.style.minHeight = "14px";
+      dot.addEventListener("click", () => {
+        const slideWidth = card.offsetWidth + 20; // largura + gap-5 (20px)
+        carouselContainer.scrollTo({ left: slideWidth * index, behavior: "smooth" });
+      });
+      dotsContainer.appendChild(dot);
+    });
+
+    // Controle pelas setas Anterior / Próximo
+    function getSlideStep() {
+      const firstSlide = carouselContainer.querySelector(".carousel-slide");
+      return firstSlide ? firstSlide.offsetWidth + 20 : 320;
+    }
+
+    prevBtn.addEventListener("click", () => {
+      carouselContainer.scrollBy({ left: -getSlideStep(), behavior: "smooth" });
+    });
+
+    nextBtn.addEventListener("click", () => {
+      carouselContainer.scrollBy({ left: getSlideStep(), behavior: "smooth" });
+    });
+
+    // Sincronizar pontos indicadores ao deslizar o carrossel
+    function updateCarouselIndicators() {
+      const step = getSlideStep();
+      const activeIndex = Math.min(
+        CLINIC_DATA.therapies.length - 1,
+        Math.max(0, Math.round(carouselContainer.scrollLeft / step))
+      );
+      const dots = dotsContainer.querySelectorAll(".carousel-dot");
+      dots.forEach((dot, idx) => {
+        if (idx === activeIndex) {
+          dot.classList.remove("w-3.5", "bg-stone-300");
+          dot.classList.add("w-8", "bg-celiOlive");
+        } else {
+          dot.classList.remove("w-8", "bg-celiOlive");
+          dot.classList.add("w-3.5", "bg-stone-300");
+        }
+      });
+    }
+
+    carouselContainer.addEventListener("scroll", updateCarouselIndicators, { passive: true });
+    window.addEventListener("resize", updateCarouselIndicators);
+
+    // Renderizar Galeria Pronta para Fotos
+    const photosGrid = document.getElementById("clinic-photos-grid");
+    CLINIC_DATA.photos.forEach((photo) => {
+      const figure = document.createElement("figure");
+      figure.className = "bg-white rounded-[24px] border border-hairline overflow-hidden modern-card-hover animated-card-border flex flex-col";
+      figure.innerHTML = `
+        <div class="relative aspect-[4/3] bg-linenWarm overflow-hidden border-b border-hairline">
+          <img
+            src="${photo.src}"
+            alt="${photo.alt}"
+            loading="lazy"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x600/EFECE3/576820?text=Celi+Canto+Cl%C3%ADnica';"
+            class="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+          />
+          <span class="absolute top-3 left-3 font-mono text-[11px] font-bold uppercase tracking-wider bg-white/95 text-celiOliveDark px-3 py-1 rounded-full shadow-sm">
+            ${photo.tag}
+          </span>
+        </div>
+        <figcaption class="p-4 text-base text-stone-700 leading-snug">
+          ${photo.caption}
+        </figcaption>
+      `;
+      photosGrid.appendChild(figure);
+    });
+
+    // Renderizar Avaliações Reais do Google Maps
+    const reviewsGrid = document.getElementById("google-reviews-grid");
+    CLINIC_DATA.googleReviews.forEach((rev) => {
+      const initials = rev.author
+        .split(" ")
+        .slice(0, 2)
+        .map((part) => part[0])
+        .join("")
+        .toUpperCase();
+
+      const card = document.createElement("article");
+      card.className = "bg-white rounded-[24px] border border-hairline p-6 sm:p-7 flex flex-col justify-between modern-card-hover animated-card-border";
+      card.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-celiOlive text-white font-display font-bold text-base flex items-center justify-center shrink-0">
+                ${initials}
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-lg text-ink leading-tight">${rev.author}</h3>
+                <span class="font-sans text-xs font-bold text-celiOliveDark block mt-0.5">${rev.therapy}</span>
+              </div>
+            </div>
+            <span class="font-mono text-xs font-bold bg-celiOliveSoft text-celiOliveDark px-2.5 py-1 rounded-full shrink-0">
+              Google ★ 5.0
+            </span>
+          </div>
+
+          <p class="text-base sm:text-lg text-stone-700 leading-relaxed">
+            “${rev.text}”
+          </p>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-hairline flex items-center justify-between font-mono text-xs text-stone-500">
+          <span>AVALIAÇÃO VERIFICADA NO GOOGLE</span>
+          <span class="text-amber-500 tracking-wider">★★★★★</span>
+        </div>
+      `;
+      reviewsGrid.appendChild(card);
+    });
+
+    // Disparo final para o WhatsApp oficial (92) 99115-8886
+    document.getElementById("btn-whatsapp-booking").addEventListener("click", () => {
+      const patientName = patientNameInput.value.trim();
+      const baseMessage = getServiceMessage(selectedTherapy);
+
+      const lines = [
+        baseMessage,
+        `--------------------------------`,
+        `*Serviço:* ${selectedTherapy}`,
+        `*Turno preferido:* ${selectedShift}`,
+        patientName ? `*Nome:* ${patientName}` : null,
+        `--------------------------------`,
+        `Quais horários vocês têm disponíveis?`
+      ].filter(Boolean);
+
+      const url = `https://wa.me/${CLINIC_DATA.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>

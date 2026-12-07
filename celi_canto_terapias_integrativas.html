@@ -190,12 +190,31 @@
     .carousel-track {
       scroll-snap-type: x mandatory;
     }
+    .nav-tabs-scroll {
+      scroll-padding-inline: 16px;
+      scroll-snap-type: x proximity;
+    }
+    .nav-tab-link {
+      scroll-snap-align: center;
+    }
     .carousel-track::-webkit-scrollbar,
     .nav-tabs-scroll::-webkit-scrollbar {
       display: none;
     }
     .carousel-slide {
       scroll-snap-align: start;
+    }
+
+    /* Compensação dinâmica do header fixo ao navegar pelos tópicos (mobile, tablet e PC) */
+    [id="inicio"],
+    [id="agendar"],
+    [id="terapias"],
+    [id="sobre-clinica"],
+    [id="galeria"],
+    [id="avaliacoes"],
+    [id="duvidas-frequentes"],
+    [id="endereco-horarios"] {
+      scroll-margin-top: var(--sticky-offset, 210px);
     }
 
     /* Acordeão de Dúvidas Frequentes (FAQ) */
@@ -237,13 +256,13 @@
   <!-- =========================================================================
        1. CABEÇALHO BRANCO COM EMBLEMA OFICIAL & 3 BOTÕES VERDES PADRONIZADOS
        ========================================================================= -->
-  <header class="sticky top-0 z-40 header-glass">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+  <header id="site-header" class="sticky top-0 z-40 header-glass">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 sm:py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3">
       
       <!-- Logo Circular Oficial da Clínica no Topo Esquerdo -->
-      <a href="#" class="flex items-center gap-3.5 group">
-        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border-2 border-celiOlive flex items-center justify-center shadow-sm shrink-0 relative overflow-hidden transition-transform duration-200 group-hover:scale-105">
-          <svg class="w-12 h-12 sm:w-14 sm:h-14" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white border-2 border-celiOlive flex items-center justify-center shadow-sm shrink-0 relative overflow-hidden transition-transform duration-200 group-hover:scale-105">
+          <svg class="w-10 h-10 sm:w-14 sm:h-14" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M22 62 C11 50, 11 28, 24 16" stroke="#6E822B" stroke-width="2.4" stroke-linecap="round" fill="none"/>
             <path d="M58 62 C69 50, 69 28, 56 16" stroke="#6E822B" stroke-width="2.4" stroke-linecap="round" fill="none"/>
             <ellipse cx="14" cy="48" rx="4.5" ry="2.2" transform="rotate(-35 14 48)" fill="#6E822B"/>
@@ -1257,22 +1276,61 @@
       window.open(url, "_blank", "noopener,noreferrer");
     });
 
-    // Destaque ativo na barra de navegação multi-seções
+    // Ajuste dinâmico da altura do header fixo para nenhum tópico ficar cortado no mobile/PC
+    const siteHeader = document.getElementById("site-header");
+    function updateStickyOffset() {
+      if (siteHeader && document.documentElement && document.documentElement.style) {
+        document.documentElement.style.setProperty("--sticky-offset", `${siteHeader.offsetHeight + 14}px`);
+      }
+    }
+    updateStickyOffset();
+    window.addEventListener("resize", updateStickyOffset);
+
+    // Destaque ativo na barra de navegação multi-seções + centralização da aba no celular
     const navTabLinks = document.querySelectorAll(".nav-tab-link");
-    function setActiveNavTab(targetHref) {
+    function setActiveNavTab(targetHref, shouldCenter = false) {
       navTabLinks.forEach((link) => {
         const isCurrent = link.getAttribute("href") === targetHref;
         link.classList.toggle("bg-celiOlive", isCurrent);
         link.classList.toggle("text-white", isCurrent);
         link.classList.toggle("hover:bg-celiOliveSoft", !isCurrent);
+        if (isCurrent && shouldCenter && typeof link.scrollIntoView === "function") {
+          link.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
       });
     }
-    setActiveNavTab("#inicio");
+    setActiveNavTab("#inicio", false);
+
     navTabLinks.forEach((link) => {
-      link.addEventListener("click", () => {
-        setActiveNavTab(link.getAttribute("href"));
+      link.addEventListener("click", (e) => {
+        const href = link.getAttribute("href");
+        const targetSection = href ? document.querySelector(href) : null;
+        if (targetSection) {
+          e.preventDefault();
+          updateStickyOffset();
+          targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          setActiveNavTab(href, true);
+        } else {
+          setActiveNavTab(href, true);
+        }
       });
     });
+
+    // Sincronizar aba ativa ao rolar a página (mobile e PC)
+    if (typeof IntersectionObserver !== "undefined") {
+      const observedIds = ["#inicio", "#terapias", "#sobre-clinica", "#galeria", "#avaliacoes", "#duvidas-frequentes", "#endereco-horarios"];
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveNavTab(`#${entry.target.id}`, true);
+          }
+        });
+      }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+      observedIds.forEach((sel) => {
+        const el = document.querySelector(sel);
+        if (el) observer.observe(el);
+      });
+    }
   </script>
 </body>
 </html>

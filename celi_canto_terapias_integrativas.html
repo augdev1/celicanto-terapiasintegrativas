@@ -214,7 +214,7 @@
     [id="avaliacoes"],
     [id="duvidas-frequentes"],
     [id="endereco-horarios"] {
-      scroll-margin-top: var(--sticky-offset, 210px);
+      scroll-margin-top: var(--sticky-offset, 220px) !important;
     }
 
     /* Acordeão de Dúvidas Frequentes (FAQ) */
@@ -344,7 +344,7 @@
   <!-- =========================================================================
        2. HERO EDITORIAL & CARTÃO DE PRÉ-AGENDAMENTO (100% EM VERDE OLIVA)
        ========================================================================= -->
-  <section id="inicio" class="hero-modern-bg scroll-mt-36">
+  <section id="inicio" class="hero-modern-bg">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       
       <!-- Coluna Esquerda: Chamada Principal Direta no Background -->
@@ -487,7 +487,7 @@
   <!-- =========================================================================
        3. CARROSSEL DE TERAPIAS E ESTÉTICA (DESLIZE OU USE AS SETAS VERDES)
        ========================================================================= -->
-  <section id="terapias" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b border-hairline scroll-mt-36">
+  <section id="terapias" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b border-hairline">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
       <div class="max-w-2xl">
         <span class="font-mono text-xs uppercase tracking-[0.2em] text-celiOliveDark font-bold block mb-2">
@@ -546,7 +546,7 @@
   <!-- =========================================================================
        4. SOBRE A CLÍNICA, METODOLOGIA & INFRAESTRUTURA (#sobre-clinica)
        ========================================================================= -->
-  <section id="sobre-clinica" class="bg-linenWarm border-b border-hairline py-14 scroll-mt-36">
+  <section id="sobre-clinica" class="bg-linenWarm border-b border-hairline py-14">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10">
         <div class="lg:col-span-7">
@@ -644,7 +644,7 @@
       <!-- =========================================================================
            GALERIA DE FOTOS DO ESPAÇO & SUÍTES (#galeria)
            ========================================================================= -->
-      <div id="galeria" class="mt-12 pt-10 border-t border-hairline scroll-mt-36">
+      <div id="galeria" class="mt-12 pt-10 border-t border-hairline">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
             <span class="font-mono text-xs uppercase tracking-[0.2em] text-celiOliveDark font-bold block mb-1.5">
@@ -669,7 +669,7 @@
   <!-- =========================================================================
        5. AVALIAÇÕES E COMENTÁRIOS REAIS DO GOOGLE MAPS (4.9 ★)
        ========================================================================= -->
-  <section id="avaliacoes" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b border-hairline scroll-mt-36">
+  <section id="avaliacoes" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b border-hairline">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
       <div>
         <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider bg-celiOliveSoft text-celiOliveDark px-3.5 py-1.5 rounded-full mb-3">
@@ -703,7 +703,7 @@
   <!-- =========================================================================
        6. PERGUNTAS FREQUENTES (#duvidas-frequentes)
        ========================================================================= -->
-  <section id="duvidas-frequentes" class="bg-linenWarm border-b border-hairline py-14 scroll-mt-36">
+  <section id="duvidas-frequentes" class="bg-linenWarm border-b border-hairline py-14">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-10">
         <span class="font-mono text-xs uppercase tracking-[0.2em] text-celiOliveDark font-bold block mb-2">
@@ -772,7 +772,7 @@
   <!-- =========================================================================
        7. RODAPÉ COM ENDEREÇO EXATO DA ARTE, HORÁRIOS E GOOGLE MAPS
        ========================================================================= -->
-  <footer id="endereco-horarios" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 scroll-mt-36">
+  <footer id="endereco-horarios" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
     <div class="bg-white rounded-[28px] border border-hairline p-6 sm:p-9 shadow-[0_16px_40px_-14px_rgba(28,25,23,0.08)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
       
       <!-- Endereço Oficial Extraído da Imagem -->
@@ -1287,6 +1287,7 @@
     window.addEventListener("resize", updateStickyOffset);
 
     // Destaque ativo na barra de navegação multi-seções + centralização da aba no celular
+    const navTabsContainer = document.querySelector(".nav-tabs-scroll");
     const navTabLinks = document.querySelectorAll(".nav-tab-link");
     function setActiveNavTab(targetHref, shouldCenter = false) {
       navTabLinks.forEach((link) => {
@@ -1294,12 +1295,24 @@
         link.classList.toggle("bg-celiOlive", isCurrent);
         link.classList.toggle("text-white", isCurrent);
         link.classList.toggle("hover:bg-celiOliveSoft", !isCurrent);
-        if (isCurrent && shouldCenter && typeof link.scrollIntoView === "function") {
-          link.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        if (isCurrent && shouldCenter && navTabsContainer) {
+          const targetLeft = link.offsetLeft - (navTabsContainer.clientWidth / 2) + (link.offsetWidth / 2);
+          navTabsContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
         }
       });
     }
     setActiveNavTab("#inicio", false);
+
+    function scrollToSectionClean(targetSection, href) {
+      updateStickyOffset();
+      if (href === "#inicio") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      const headerHeight = siteHeader ? siteHeader.getBoundingClientRect().height : 0;
+      const targetY = targetSection.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
+      window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
+    }
 
     navTabLinks.forEach((link) => {
       link.addEventListener("click", (e) => {
@@ -1307,8 +1320,7 @@
         const targetSection = href ? document.querySelector(href) : null;
         if (targetSection) {
           e.preventDefault();
-          updateStickyOffset();
-          targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          scrollToSectionClean(targetSection, href);
           setActiveNavTab(href, true);
         } else {
           setActiveNavTab(href, true);

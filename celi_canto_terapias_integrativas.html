@@ -181,17 +181,32 @@
     }
 
     /* Carrossel horizontal com scroll-snap suave e barra oculta */
-    .carousel-track {
+    .carousel-track,
+    .nav-tabs-scroll {
       scroll-behavior: smooth;
-      scroll-snap-type: x mandatory;
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
-    .carousel-track::-webkit-scrollbar {
+    .carousel-track {
+      scroll-snap-type: x mandatory;
+    }
+    .carousel-track::-webkit-scrollbar,
+    .nav-tabs-scroll::-webkit-scrollbar {
       display: none;
     }
     .carousel-slide {
       scroll-snap-align: start;
+    }
+
+    /* Acordeão de Dúvidas Frequentes (FAQ) */
+    .faq-details summary::-webkit-details-marker {
+      display: none;
+    }
+    .faq-details .faq-chevron {
+      transition: transform 0.22s ease;
+    }
+    .faq-details[open] .faq-chevron {
+      transform: rotate(180deg);
     }
 
     /* Glassmorfismo suave no cabeçalho fixo */
@@ -278,12 +293,39 @@
         </a>
       </nav>
     </div>
+
+    <!-- Barra de Navegação Multi-Seções (Institucional) -->
+    <div class="border-t border-celiOlive/15 bg-white/55">
+      <nav aria-label="Seções da página" class="max-w-6xl mx-auto px-4 sm:px-6 nav-tabs-scroll flex items-center lg:justify-center gap-1.5 sm:gap-2 overflow-x-auto py-2">
+        <a href="#inicio" class="nav-tab-link shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 font-sans font-bold text-xs sm:text-sm text-celiOliveDark hover:bg-celiOliveSoft transition-colors">
+          Início
+        </a>
+        <a href="#terapias" class="nav-tab-link shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 font-sans font-bold text-xs sm:text-sm text-ink/80 hover:text-celiOliveDark hover:bg-celiOliveSoft transition-colors">
+          Terapias (9)
+        </a>
+        <a href="#sobre-clinica" class="nav-tab-link shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 font-sans font-bold text-xs sm:text-sm text-ink/80 hover:text-celiOliveDark hover:bg-celiOliveSoft transition-colors">
+          A Clínica &amp; Estrutura
+        </a>
+        <a href="#galeria" class="nav-tab-link shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 font-sans font-bold text-xs sm:text-sm text-ink/80 hover:text-celiOliveDark hover:bg-celiOliveSoft transition-colors">
+          Galeria das Suítes
+        </a>
+        <a href="#avaliacoes" class="nav-tab-link shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 font-sans font-bold text-xs sm:text-sm text-ink/80 hover:text-celiOliveDark hover:bg-celiOliveSoft transition-colors">
+          Avaliações 4.9★
+        </a>
+        <a href="#duvidas-frequentes" class="nav-tab-link shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 font-sans font-bold text-xs sm:text-sm text-ink/80 hover:text-celiOliveDark hover:bg-celiOliveSoft transition-colors">
+          Dúvidas Frequentes
+        </a>
+        <a href="#endereco-horarios" class="nav-tab-link shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 font-sans font-bold text-xs sm:text-sm text-ink/80 hover:text-celiOliveDark hover:bg-celiOliveSoft transition-colors">
+          Endereço &amp; Horários
+        </a>
+      </nav>
+    </div>
   </header>
 
   <!-- =========================================================================
        2. HERO EDITORIAL & CARTÃO DE PRÉ-AGENDAMENTO (100% EM VERDE OLIVA)
        ========================================================================= -->
-  <section class="hero-modern-bg">
+  <section id="inicio" class="hero-modern-bg scroll-mt-36">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       
       <!-- Coluna Esquerda: Chamada Principal Direta no Background -->
@@ -426,7 +468,7 @@
   <!-- =========================================================================
        3. CARROSSEL DE TERAPIAS E ESTÉTICA (DESLIZE OU USE AS SETAS VERDES)
        ========================================================================= -->
-  <section id="terapias" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b border-hairline">
+  <section id="terapias" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b border-hairline scroll-mt-36">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
       <div class="max-w-2xl">
         <span class="font-mono text-xs uppercase tracking-[0.2em] text-celiOliveDark font-bold block mb-2">
@@ -483,17 +525,67 @@
   </section>
 
   <!-- =========================================================================
-       4. INFRAESTRUTURA E AMBIENTE ZEN
+       4. SOBRE A CLÍNICA, METODOLOGIA & INFRAESTRUTURA (#sobre-clinica)
        ========================================================================= -->
-  <section class="bg-linenWarm border-b border-hairline py-14">
+  <section id="sobre-clinica" class="bg-linenWarm border-b border-hairline py-14 scroll-mt-36">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="max-w-2xl mb-10">
-        <span class="font-mono text-xs uppercase tracking-[0.2em] text-celiOliveDark font-bold block mb-2">
-          EXPERIÊNCIA CELI CANTO CLÍNICA
-        </span>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink leading-tight">
-          Ambiente acolhedor, higienizado e reservado no Parque das Laranjeiras
-        </h2>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10">
+        <div class="lg:col-span-7">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-celiOliveDark font-bold block mb-2">
+            QUEM SOMOS • NOSSA ABORDAGEM
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink leading-tight">
+            Cuidado humanizado com hora marcada no Parque das Laranjeiras
+          </h2>
+          <p class="text-lg text-stone-700 mt-3 leading-relaxed">
+            Na <strong>Celi Canto Clínica</strong>, em Flores (Manaus), cada atendimento é individualizado e pensado para acolher corpo e mente sem pressa. Você é recebido em suítes reservadas, silenciosas e climatizadas — com atenção dedicada desde a chegada até o final da sua sessão.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 flex lg:justify-end">
+          <a
+            href="#agendar"
+            class="touch-btn w-full sm:w-auto rounded-2xl bg-celiOlive hover:bg-celiOliveDark text-white font-sans font-bold uppercase tracking-wider text-sm px-6 py-3.5 flex items-center justify-center gap-2 shadow-sm transition"
+          >
+            <span>Agendar minha sessão</span>
+            <span aria-hidden="true">↑</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 Cards de Indicadores de Autoridade -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        <div class="bg-white rounded-[24px] border border-celiOlive/25 p-5 shadow-sm modern-card-hover">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-celiRedDark bg-celiRedSoft px-3 py-1 rounded-full inline-block mb-2.5">
+            REPUTAÇÃO VERIFICADA
+          </span>
+          <p class="font-display font-bold text-2xl sm:text-3xl text-ink leading-tight">4,9 ★ no Google</p>
+          <p class="text-sm sm:text-base text-stone-700 mt-1">+92 avaliações reais de pacientes atendidos na clínica.</p>
+        </div>
+
+        <div class="bg-white rounded-[24px] border border-celiOlive/25 p-5 shadow-sm modern-card-hover">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-celiOliveDark bg-celiOliveSoft px-3 py-1 rounded-full inline-block mb-2.5">
+            ESPECIALIDADES
+          </span>
+          <p class="font-display font-bold text-2xl sm:text-3xl text-ink leading-tight">9 Terapias</p>
+          <p class="text-sm sm:text-base text-stone-700 mt-1">Integrativas e estéticas para alívio físico e equilíbrio emocional.</p>
+        </div>
+
+        <div class="bg-white rounded-[24px] border border-celiOlive/25 p-5 shadow-sm modern-card-hover">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-celiOliveDark bg-celiOliveSoft px-3 py-1 rounded-full inline-block mb-2.5">
+            CONFORTO PRIVATIVO
+          </span>
+          <p class="font-display font-bold text-2xl sm:text-3xl text-ink leading-tight">Suítes com Ducha</p>
+          <p class="text-sm sm:text-base text-stone-700 mt-1">Salas individuais climatizadas com banho disponível antes da sessão.</p>
+        </div>
+
+        <div class="bg-white rounded-[24px] border border-celiOlive/25 p-5 shadow-sm modern-card-hover">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-celiOliveDark bg-celiOliveSoft px-3 py-1 rounded-full inline-block mb-2.5">
+            PONTUALIDADE
+          </span>
+          <p class="font-display font-bold text-2xl sm:text-3xl text-ink leading-tight">Hora Marcada</p>
+          <p class="text-sm sm:text-base text-stone-700 mt-1">Atendimento reservado sem sala de espera lotada ou atrasos.</p>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -531,9 +623,9 @@
       </div>
 
       <!-- =========================================================================
-           ESTRUTURA PRONTA PARA RECEBER AS FOTOS REAIS DA CLÍNICA
+           GALERIA DE FOTOS DO ESPAÇO & SUÍTES (#galeria)
            ========================================================================= -->
-      <div class="mt-12 pt-10 border-t border-hairline">
+      <div id="galeria" class="mt-12 pt-10 border-t border-hairline scroll-mt-36">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
             <span class="font-mono text-xs uppercase tracking-[0.2em] text-celiOliveDark font-bold block mb-1.5">
@@ -558,7 +650,7 @@
   <!-- =========================================================================
        5. AVALIAÇÕES E COMENTÁRIOS REAIS DO GOOGLE MAPS (4.9 ★)
        ========================================================================= -->
-  <section id="avaliacoes" class="max-w-6xl mx-auto px-4 sm:px-6 pt-14">
+  <section id="avaliacoes" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b border-hairline scroll-mt-36">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
       <div>
         <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider bg-celiOliveSoft text-celiOliveDark px-3.5 py-1.5 rounded-full mb-3">
@@ -590,9 +682,78 @@
   </section>
 
   <!-- =========================================================================
-       6. RODAPÉ COM ENDEREÇO EXATO DA ARTE, HORÁRIOS E GOOGLE MAPS
+       6. PERGUNTAS FREQUENTES (#duvidas-frequentes)
        ========================================================================= -->
-  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+  <section id="duvidas-frequentes" class="bg-linenWarm border-b border-hairline py-14 scroll-mt-36">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-celiOliveDark font-bold block mb-2">
+          TIROU SUAS DÚVIDAS?
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink leading-tight">
+          Perguntas Frequentes antes do agendamento
+        </h2>
+        <p class="text-lg text-stone-700 mt-2">
+          Respostas rápidas para você agendar sua sessão com total tranquilidade.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <details class="faq-details bg-white rounded-[24px] border border-hairline p-5 sm:p-6 shadow-sm" open>
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display font-bold text-lg sm:text-xl text-ink">
+            <span>1. Como funciona o agendamento com hora marcada?</span>
+            <svg class="faq-chevron w-6 h-6 text-celiOlive shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="text-base sm:text-lg text-stone-700 mt-3 pt-3 border-t border-hairline leading-relaxed">
+            Você escolhe a terapia e o turno (manhã das 09h às 12h ou tarde das 13h às 19h) no cartão de pré-agendamento aqui do site e confirma direto pelo WhatsApp <strong>(092) 99115-8886</strong>. Nossa equipe confirma o horário exato para você ser atendido sem espera.
+          </p>
+        </details>
+
+        <details class="faq-details bg-white rounded-[24px] border border-hairline p-5 sm:p-6 shadow-sm">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display font-bold text-lg sm:text-xl text-ink">
+            <span>2. Posso tomar banho nas suítes antes da minha sessão?</span>
+            <svg class="faq-chevron w-6 h-6 text-celiOlive shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="text-base sm:text-lg text-stone-700 mt-3 pt-3 border-t border-hairline leading-relaxed">
+            Sim! Nossas suítes individuais são climatizadas e contam com ducha privativa disponível para você tomar banho antes da sessão — um conforto especial muito elogiado pelos nossos pacientes no clima de Manaus.
+          </p>
+        </details>
+
+        <details class="faq-details bg-white rounded-[24px] border border-hairline p-5 sm:p-6 shadow-sm">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display font-bold text-lg sm:text-xl text-ink">
+            <span>3. Gestantes podem fazer drenagem linfática na clínica?</span>
+            <svg class="faq-chevron w-6 h-6 text-celiOlive shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="text-base sm:text-lg text-stone-700 mt-3 pt-3 border-t border-hairline leading-relaxed">
+            Sim, realizamos drenagem linfática com técnica suave e segura voltada para gestantes (inclusive no pré-parto, para alívio de inchaços e retenção de líquidos) e também no pós-operatório, sempre respeitando a fase da gestação e orientações médicas.
+          </p>
+        </details>
+
+        <details class="faq-details bg-white rounded-[24px] border border-hairline p-5 sm:p-6 shadow-sm">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display font-bold text-lg sm:text-xl text-ink">
+            <span>4. Onde fica a clínica e há estacionamento gratuito?</span>
+            <svg class="faq-chevron w-6 h-6 text-celiOlive shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="text-base sm:text-lg text-stone-700 mt-3 pt-3 border-t border-hairline leading-relaxed">
+            Estamos na <strong>R. Barão de Anajatuba, nº 20 — Parque das Laranjeiras, Flores, Manaus - AM</strong> (CEP 69058-110). A clínica fica em uma rua tranquila, com estacionamento gratuito e acesso fácil para todos os pacientes.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       7. RODAPÉ COM ENDEREÇO EXATO DA ARTE, HORÁRIOS E GOOGLE MAPS
+       ========================================================================= -->
+  <footer id="endereco-horarios" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 scroll-mt-36">
     <div class="bg-white rounded-[28px] border border-hairline p-6 sm:p-9 shadow-[0_16px_40px_-14px_rgba(28,25,23,0.08)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
       
       <!-- Endereço Oficial Extraído da Imagem -->
@@ -1094,6 +1255,23 @@
 
       const url = `https://wa.me/${CLINIC_DATA.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
       window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    // Destaque ativo na barra de navegação multi-seções
+    const navTabLinks = document.querySelectorAll(".nav-tab-link");
+    function setActiveNavTab(targetHref) {
+      navTabLinks.forEach((link) => {
+        const isCurrent = link.getAttribute("href") === targetHref;
+        link.classList.toggle("bg-celiOlive", isCurrent);
+        link.classList.toggle("text-white", isCurrent);
+        link.classList.toggle("hover:bg-celiOliveSoft", !isCurrent);
+      });
+    }
+    setActiveNavTab("#inicio");
+    navTabLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        setActiveNavTab(link.getAttribute("href"));
+      });
     });
   </script>
 </body>
